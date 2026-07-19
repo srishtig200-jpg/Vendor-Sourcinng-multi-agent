@@ -1,0 +1,26 @@
+{
+  "scope": "The regional office is seeking proposals for the procurement and installation of new IT hardware. This includes approximately 120 desktop computers and corresponding monitors, intended for staff in a new building. The successful vendor will be responsible for both the delivery and complete setup of all equipment. All services must be completed within 8 weeks of placing the order.",
+  "key_questions": [
+    "Please provide a detailed quotation for 120 desktop computers and 120 monitors, including delivery, installation, and setup services.",
+    "Outline the specific technical specifications for the proposed desktop computers and monitors.",
+    "Detail your proposed delivery and installation schedule to ensure completion within 8 weeks of order placement.",
+    "Describe the terms and coverage of the proposed 3-year onsite warranty for all equipment.",
+    "Provide at least three references for prior engagements involving the supply of IT hardware to government agencies.",
+    "What are your standard payment terms for projects of this scope and value?",
+    "Describe your post-warranty support and maintenance options."
+  ],
+  "evaluation_criteria": [
+    "Overall Price and Cost-Effectiveness (within S$200,000 budget)",
+    "Technical Specifications and Suitability of Proposed Equipment",
+    "Adherence to Required Delivery and Installation Timeline",
+    "Warranty Terms and Coverage (minimum 3-year onsite)",
+    "Vendor's Experience and Track Record with Government Agencies",
+    "Quality of Support and Maintenance Plan"
+  ],
+  "compliance_clauses": [
+    "All proposed equipment must include a minimum of a 3-year onsite warranty.",
+    "Proposing vendors must demonstrate verifiable prior experience supplying IT hardware and services to government agencies.",
+    "The total project cost, including all equipment, delivery, and setup, must not exceed S$200,000.",
+    "All deliveries and setup must be completed within 8 weeks of the official order placement."
+  ]
+}

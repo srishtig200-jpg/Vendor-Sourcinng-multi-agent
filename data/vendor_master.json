@@ -1,0 +1,33 @@
+[
+  {"vendor_name": "Meridian InfoTech Pte Ltd", "category": "IT hardware/equipment", "compliant": true, "risk_score": 3, "rating": 4.3},
+  {"vendor_name": "Novatek Systems Pte Ltd", "category": "IT hardware/equipment", "compliant": true, "risk_score": 2, "rating": 4.6},
+  {"vendor_name": "Pinnacle Computing Pte Ltd", "category": "IT hardware/equipment", "compliant": true, "risk_score": 4, "rating": 4.1},
+  {"vendor_name": "Quantum Office Systems Pte Ltd", "category": "IT hardware/equipment", "compliant": true, "risk_score": 3, "rating": 4.0},
+  {"vendor_name": "ServerLine Technologies Pte Ltd", "category": "IT hardware/equipment", "compliant": true, "risk_score": 2, "rating": 4.4},
+  {"vendor_name": "DataCore Solutions Pte Ltd", "category": "IT hardware/equipment", "compliant": true, "risk_score": 3, "rating": 4.2},
+  {"vendor_name": "NetSecure Systems Pte Ltd", "category": "IT hardware/equipment", "compliant": true, "risk_score": 4, "rating": 3.9},
+  {"vendor_name": "ByteWorks Trading Pte Ltd", "category": "IT hardware/equipment", "compliant": false, "risk_score": 3, "rating": 4.0},
+  {"vendor_name": "Silverline Tech Supplies Pte Ltd", "category": "IT hardware/equipment", "compliant": true, "risk_score": 7, "rating": 4.5},
+
+  {"vendor_name": "Orion Freight Services Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 3, "rating": 4.2},
+  {"vendor_name": "Continental Cargo Logistics Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 2, "rating": 4.5},
+  {"vendor_name": "Harbourlink Shipping Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 4, "rating": 4.0},
+  {"vendor_name": "Trident Logistics Group Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 3, "rating": 4.3},
+  {"vendor_name": "Meridian Warehousing Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 2, "rating": 4.6},
+  {"vendor_name": "Straits Distribution Services Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 3, "rating": 4.1},
+  {"vendor_name": "Regional Supply Chain Solutions Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 4, "rating": 3.9},
+  {"vendor_name": "Pacific Freight & Warehousing Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 3, "rating": 4.4},
+  {"vendor_name": "Horizon Logistics Partners Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 2, "rating": 4.7},
+  {"vendor_name": "QuickHaul Express Pte Ltd", "category": "Freight/logistics/transport", "compliant": false, "risk_score": 3, "rating": 4.2},
+  {"vendor_name": "Anchor Point Logistics Pte Ltd", "category": "Freight/logistics/transport", "compliant": true, "risk_score": 8, "rating": 4.6},
+
+  {"vendor_name": "BoxCraft Packaging Pte Ltd", "category": "Packaging/materials", "compliant": true, "risk_score": 3, "rating": 4.1},
+  {"vendor_name": "EcoPack Solutions Pte Ltd", "category": "Packaging/materials", "compliant": true, "risk_score": 2, "rating": 4.4},
+  {"vendor_name": "Straits Packaging Supplies Pte Ltd", "category": "Packaging/materials", "compliant": true, "risk_score": 4, "rating": 3.8},
+  {"vendor_name": "GreenWrap Industries Pte Ltd", "category": "Packaging/materials", "compliant": true, "risk_score": 2, "rating": 4.5},
+  {"vendor_name": "SafePack Solutions Pte Ltd", "category": "Packaging/materials", "compliant": true, "risk_score": 3, "rating": 4.2},
+  {"vendor_name": "National Packaging Supplies Pte Ltd", "category": "Packaging/materials", "compliant": true, "risk_score": 3, "rating": 4.0},
+  {"vendor_name": "Continental Wrap & Pack Pte Ltd", "category": "Packaging/materials", "compliant": true, "risk_score": 4, "rating": 3.9},
+  {"vendor_name": "WrapRight Supplies Pte Ltd", "category": "Packaging/materials", "compliant": false, "risk_score": 2, "rating": 4.3},
+  {"vendor_name": "PackFirst Trading Pte Ltd", "category": "Packaging/materials", "compliant": true, "risk_score": 6, "rating": 4.1}
+]

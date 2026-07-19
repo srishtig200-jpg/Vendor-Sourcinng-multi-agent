@@ -1,0 +1,72 @@
+[
+  {
+    "vendor_name": "Novatek Systems Pte Ltd",
+    "rfp_sent_date": "2026-06-01",
+    "response_status": "Responded",
+    "reminder_sent": false,
+    "reminder_date": null,
+    "response_date": "2026-06-20",
+    "notes": "Bid submitted ahead of deadline.",
+    "data_source": "SIMULATED -- no real email sent"
+  },
+  {
+    "vendor_name": "ServerLine Technologies Pte Ltd",
+    "rfp_sent_date": "2026-06-01",
+    "response_status": "No Response",
+    "reminder_sent": true,
+    "reminder_date": "2026-06-17",
+    "response_date": null,
+    "notes": "No response after reminder; separately bid on a different tender.",
+    "data_source": "SIMULATED -- no real email sent"
+  },
+  {
+    "vendor_name": "Meridian InfoTech Pte Ltd",
+    "rfp_sent_date": "2026-06-01",
+    "response_status": "Responded",
+    "reminder_sent": false,
+    "reminder_date": null,
+    "response_date": "2026-06-19",
+    "notes": "Bid submitted ahead of deadline.",
+    "data_source": "SIMULATED -- no real email sent"
+  },
+  {
+    "vendor_name": "DataCore Solutions Pte Ltd",
+    "rfp_sent_date": "2026-06-01",
+    "response_status": "Declined",
+    "reminder_sent": false,
+    "reminder_date": null,
+    "response_date": "2026-06-10",
+    "notes": "Vendor declined, citing capacity constraints.",
+    "data_source": "SIMULATED -- no real email sent"
+  },
+  {
+    "vendor_name": "Pinnacle Computing Pte Ltd",
+    "rfp_sent_date": "2026-06-01",
+    "response_status": "Responded",
+    "reminder_sent": true,
+    "reminder_date": "2026-06-17",
+    "response_date": "2026-06-22",
+    "notes": "Responded after one automated reminder.",
+    "data_source": "SIMULATED -- no real email sent"
+  },
+  {
+    "vendor_name": "Quantum Office Systems Pte Ltd",
+    "rfp_sent_date": "2026-06-01",
+    "response_status": "Responded",
+    "reminder_sent": true,
+    "reminder_date": "2026-06-17",
+    "response_date": "2026-06-21",
+    "notes": "Responded after one automated reminder.",
+    "data_source": "SIMULATED -- no real email sent"
+  },
+  {
+    "vendor_name": "NetSecure Systems Pte Ltd",
+    "rfp_sent_date": "2026-06-01",
+    "response_status": "Late Response (Excluded)",
+    "reminder_sent": true,
+    "reminder_date": "2026-06-17",
+    "response_date": "2026-06-26",
+    "notes": "Responded 4 days after the submission deadline; excluded per RFP terms.",
+    "data_source": "SIMULATED -- no real email sent"
+  }
+]

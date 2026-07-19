@@ -1,0 +1,20 @@
+{
+  "ranked_shortlist": [
+    {
+      "rank": 1,
+      "vendor_name": "Novatek Systems Pte Ltd",
+      "rationale": "Novatek Systems is recommended first for its leading overall rating and lowest risk score, balancing its higher price with superior quality and reliability."
+    },
+    {
+      "rank": 2,
+      "vendor_name": "Meridian InfoTech Pte Ltd",
+      "rationale": "Meridian InfoTech provides a strong value proposition, combining a very competitive price with a solid rating and moderate risk profile."
+    },
+    {
+      "rank": 3,
+      "vendor_name": "Quantum Office Systems Pte Ltd",
+      "rationale": "Quantum Office Systems presents the most cost-effective solution with the lowest bid price, though this comes with the lowest overall technical rating."
+    }
+  ],
+  "flagged_risk": "The low response rate of only 4 out of 7 shortlisted vendors could indicate limited market competition, potentially affecting the optimality of the received bids."
+}

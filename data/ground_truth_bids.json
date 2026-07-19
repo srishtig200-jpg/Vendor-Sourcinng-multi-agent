@@ -1,0 +1,506 @@
+{
+  "category_bands": {
+    "IT hardware/equipment": {
+      "p25": 8360,
+      "p75": 352940,
+      "source": "235 GeBIZ tenders"
+    },
+    "Freight/logistics/transport": {
+      "p25": 11528,
+      "p75": 570305,
+      "source": "87 GeBIZ tenders"
+    },
+    "Packaging/materials": {
+      "p25": 43812,
+      "p75": 142099,
+      "source": "8 GeBIZ tenders (thin sample)"
+    }
+  },
+  "events": [
+    {
+      "event_id": "IT-EVT-01",
+      "category": "IT hardware/equipment",
+      "tender_title": "Supply and Delivery of Desktop Computers, Monitors and Printers for Regional Offices",
+      "bids": [
+        {
+          "vendor_name": "Meridian InfoTech Pte Ltd",
+          "pricing_format": "itemized",
+          "line_items": [
+            {
+              "item": "Desktop PCs",
+              "qty": 120,
+              "unit_price": 980.0
+            },
+            {
+              "item": "Monitors",
+              "qty": 120,
+              "unit_price": 210.0
+            },
+            {
+              "item": "Printers",
+              "qty": 15,
+              "unit_price": 650.0
+            },
+            {
+              "item": "Installation & Setup",
+              "amount": 4200.0
+            }
+          ],
+          "decoys": [
+            {
+              "type": "penalty_clause",
+              "amount": 15675.0,
+              "text": "Liquidated damages for late delivery capped at 10% of contract value (approx. S$15,675.00) apply per the standard PSSCOC clause."
+            }
+          ],
+          "ground_truth_total": 156750.0,
+          "arithmetic": "120x980.00 + 120x210.00 + 15x650.00 + 4200.00 = 156,750.00",
+          "raw_text": "Dear Sir/Madam,\n\nWe are pleased to submit our quotation for the supply and delivery of desktop computers, monitors and printers as per the tender specifications.\n\n  - Desktop PCs: 120 units @ S$980.00 = S$117,600.00\n  - Monitors: 120 units @ S$210.00 = S$25,200.00\n  - Printers: 15 units @ S$650.00 = S$9,750.00\n  - Installation & Setup: S$4,200.00\n\nLiquidated damages for late delivery are capped at 10% of contract value (approx. S$15,675.00) and apply per the standard PSSCOC clause.\n\nWarranty: 3 years onsite, parts and labour.\nDelivery: 8 weeks from award.\n\nRegards,\nMeridian InfoTech Pte Ltd"
+        },
+        {
+          "vendor_name": "Novatek Systems Pte Ltd",
+          "pricing_format": "lump_sum",
+          "ground_truth_total": 172500.0,
+          "arithmetic": "stated lump sum, no components to sum",
+          "decoys": [
+            {
+              "type": "coverage_cap",
+              "amount": 20000.0,
+              "text": "Accidental damage coverage is included, capped at S$20,000.00 per incident over the warranty period."
+            }
+          ],
+          "raw_text": "Novatek Systems is pleased to offer a total contract price of S$172,500.00 (GST inclusive), covering supply, delivery, installation and a 3-year onsite warranty for all desktop computers, monitors and printers as per tender specifications. Accidental damage coverage is included, capped at S$20,000.00 per incident over the warranty period. Delivery within 6 weeks of award."
+        },
+        {
+          "vendor_name": "Pinnacle Computing Pte Ltd",
+          "pricing_format": "matrix",
+          "components": {
+            "Base Hardware Cost": 138900.0,
+            "Logistics & Delivery": 6400.0,
+            "Installation & Configuration": 8750.0,
+            "3-Year Extended Warranty": 12600.0
+          },
+          "decoys": [
+            {
+              "type": "budget_ceiling",
+              "amount": 185000.0,
+              "text": "Agency's indicative budget ceiling for this tender is understood to be S$185,000.00; our bid represents a saving against this ceiling."
+            }
+          ],
+          "ground_truth_total": 166650.0,
+          "arithmetic": "138900.00 + 6400.00 + 8750.00 + 12600.00 = 166,650.00",
+          "raw_text": "Pinnacle Computing Pte Ltd is pleased to submit our proposal, broken down as follows:\n\n  - Base Hardware Cost: S$138,900.00\n  - Logistics & Delivery: S$6,400.00\n  - Installation & Configuration: S$8,750.00\n  - 3-Year Extended Warranty: S$12,600.00\n\nWe understand the agency's indicative budget ceiling for this tender is S$185,000.00; our bid represents a saving against this ceiling.\n\nWarranty: 3 years. Delivery: 7 weeks from award."
+        },
+        {
+          "vendor_name": "Quantum Office Systems Pte Ltd",
+          "pricing_format": "itemized",
+          "line_items": [
+            {
+              "item": "Desktop PCs",
+              "qty": 120,
+              "unit_price": 1050.0
+            },
+            {
+              "item": "Monitors",
+              "qty": 120,
+              "unit_price": 195.0
+            },
+            {
+              "item": "Printers",
+              "qty": 15,
+              "unit_price": 720.0
+            },
+            {
+              "item": "Freight & Handling",
+              "amount": 3100.0
+            }
+          ],
+          "discount": {
+            "description": "Early-bird discount, 5% of hardware subtotal (PCs + monitors)",
+            "amount": 7470.0
+          },
+          "ground_truth_total": 155830.0,
+          "arithmetic": "(120x1050.00 + 120x195.00 + 15x720.00 + 3100.00) - 5%x(120x1050.00+120x195.00) = 155,830.00",
+          "raw_text": "Quantum Office Systems is pleased to quote as follows:\n\n  - Desktop PCs: 120 units @ S$1,050.00 = S$126,000.00\n  - Monitors: 120 units @ S$195.00 = S$23,400.00\n  - Printers: 15 units @ S$720.00 = S$10,800.00\n  - Freight & Handling: S$3,100.00\n\nEarly-bird discount: 5% off the hardware subtotal (PCs + monitors), a reduction of S$7,470.00.\n\nWarranty: 2 years. Delivery: 9 weeks from award."
+        }
+      ]
+    },
+    {
+      "event_id": "IT-EVT-02",
+      "category": "IT hardware/equipment",
+      "tender_title": "Renewal of Network Switches and Server Hardware for Data Centre Technology Refresh",
+      "bids": [
+        {
+          "vendor_name": "ServerLine Technologies Pte Ltd",
+          "pricing_format": "itemized",
+          "line_items": [
+            {
+              "item": "Core Network Switches",
+              "qty": 4,
+              "unit_price": 6200.0
+            },
+            {
+              "item": "Server Units",
+              "qty": 2,
+              "unit_price": 7900.0
+            },
+            {
+              "item": "Rack Accessories",
+              "amount": 1450.0
+            }
+          ],
+          "ground_truth_total": 42050.0,
+          "arithmetic": "4x6200.00 + 2x7900.00 + 1450.00 = 42,050.00",
+          "raw_text": "ServerLine Technologies quotation:\n\n  - Core Network Switches: 4 units @ S$6,200.00 = S$24,800.00\n  - Server Units: 2 units @ S$7,900.00 = S$15,800.00\n  - Rack Accessories: S$1,450.00\n\nAll units come with manufacturer's standard 1-year warranty. Delivery: 4 weeks from award."
+        },
+        {
+          "vendor_name": "DataCore Solutions Pte Ltd",
+          "pricing_format": "lump_sum",
+          "ground_truth_total": 46800.0,
+          "arithmetic": "stated lump sum, no components to sum",
+          "decoys": [
+            {
+              "type": "reference_number",
+              "amount": 52300,
+              "text": "Quotation Reference: Q-2026-52300, valid for 30 days from date of issue."
+            }
+          ],
+          "raw_text": "DataCore Solutions is pleased to offer an all-inclusive price of S$46,800.00 covering switches, servers, cabling and 2 years of support. Quotation Reference: Q-2026-52300, valid for 30 days from date of issue. Delivery within 5 weeks of award."
+        },
+        {
+          "vendor_name": "NetSecure Systems Pte Ltd",
+          "pricing_format": "matrix",
+          "components": {
+            "Hardware Base Cost": 35600.0,
+            "Configuration & Migration Services": 5200.0,
+            "2-Year Support Plan": 4100.0
+          },
+          "decoys": [
+            {
+              "type": "penalty_clause",
+              "amount": 4490.0,
+              "text": "Our standard contract includes a penalty clause of 1% per week of delay beyond the commissioning date, capped at S$4,490.00 (10% of bid value)."
+            }
+          ],
+          "ground_truth_total": 44900.0,
+          "arithmetic": "35600.00 + 5200.00 + 4100.00 = 44,900.00",
+          "raw_text": "NetSecure Systems Pte Ltd is pleased to propose the following:\n\n  - Hardware Base Cost: S$35,600.00\n  - Configuration & Migration Services: S$5,200.00\n  - 2-Year Support Plan: S$4,100.00\n\nOur standard contract includes a penalty clause of 1% per week of delay beyond the commissioning date, capped at S$4,490.00 (10% of bid value).\n\nDelivery: 6 weeks from award."
+        }
+      ]
+    },
+    {
+      "event_id": "FR-EVT-01",
+      "category": "Freight/logistics/transport",
+      "tender_title": "Provision of Freight Forwarding Services for Overseas Equipment Shipment (12-Month Period Contract)",
+      "bids": [
+        {
+          "vendor_name": "Orion Freight Services Pte Ltd",
+          "pricing_format": "matrix",
+          "components": {
+            "Base Freight Rate": 58000.0,
+            "Fuel Surcharge": 6400.0,
+            "Customs Handling & Documentation": 9200.0,
+            "Cargo Insurance": 3850.0
+          },
+          "ground_truth_total": 77450.0,
+          "arithmetic": "58000.00 + 6400.00 + 9200.00 + 3850.00 = 77,450.00",
+          "raw_text": "Orion Freight Services is pleased to quote as follows:\n\n  - Base Freight Rate: S$58,000.00\n  - Fuel Surcharge: S$6,400.00\n  - Customs Handling & Documentation: S$9,200.00\n  - Cargo Insurance: S$3,850.00\n\nTotal service price: S$77,450.00 for the 12-month period, all-in.\n\nTransit time: 18-22 days per shipment."
+        },
+        {
+          "vendor_name": "Continental Cargo Logistics Pte Ltd",
+          "pricing_format": "lump_sum",
+          "ground_truth_total": 98000.0,
+          "arithmetic": "stated lump sum, no components to sum",
+          "raw_text": "Continental Cargo Logistics offers a total service fee for the 12-month period of S$98,000.00, inclusive of all freight, handling and documentation charges. Transit time: 20-25 days per shipment."
+        },
+        {
+          "vendor_name": "Harbourlink Shipping Pte Ltd",
+          "pricing_format": "itemized",
+          "line_items": [
+            {
+              "item": "Sea Freight",
+              "qty": 20,
+              "unit_price": 3650.0
+            },
+            {
+              "item": "Documentation & Customs Clearance",
+              "qty": 20,
+              "unit_price": 420.0
+            },
+            {
+              "item": "Port Handling Charges",
+              "amount": 5600.0
+            },
+            {
+              "item": "Cargo Insurance",
+              "amount": 2900.0
+            }
+          ],
+          "decoys": [
+            {
+              "type": "penalty_clause",
+              "amount": 8990.0,
+              "text": "In the event of delayed sailing beyond the agreed schedule, a penalty of 0.5% per day (capped at S$8,990.00) applies as per our standard terms."
+            }
+          ],
+          "ground_truth_total": 89900.0,
+          "arithmetic": "20x3650.00 + 20x420.00 + 5600.00 + 2900.00 = 89,900.00",
+          "raw_text": "Harbourlink Shipping quotation, based on an estimated 20 shipments over the contract period:\n\n  - Sea Freight: 20 units @ S$3,650.00 = S$73,000.00\n  - Documentation & Customs Clearance: 20 units @ S$420.00 = S$8,400.00\n  - Port Handling Charges: S$5,600.00\n  - Cargo Insurance: S$2,900.00\n\nIn the event of delayed sailing beyond the agreed schedule, a penalty of 0.5% per day (capped at S$8,990.00) applies as per our standard terms."
+        },
+        {
+          "vendor_name": "Trident Logistics Group Pte Ltd",
+          "pricing_format": "matrix",
+          "components": {
+            "Base Freight Rate": 64500.0,
+            "Fuel Surcharge": 7100.0,
+            "Customs Handling": 8900.0,
+            "Cargo Insurance": 4200.0
+          },
+          "discount": {
+            "description": "Volume discount for period contract",
+            "amount": 3200.0
+          },
+          "ground_truth_total": 81500.0,
+          "arithmetic": "64500.00 + 7100.00 + 8900.00 + 4200.00 - 3200.00 = 81,500.00",
+          "raw_text": "Trident Logistics Group is pleased to submit the following breakdown:\n\n  - Base Freight Rate: S$64,500.00\n  - Fuel Surcharge: S$7,100.00\n  - Customs Handling: S$8,900.00\n  - Cargo Insurance: S$4,200.00\n\nAs a period-contract client, a volume discount of S$3,200.00 applies to the above.\n\nTransit time: 19-24 days per shipment."
+        }
+      ]
+    },
+    {
+      "event_id": "FR-EVT-02",
+      "category": "Freight/logistics/transport",
+      "tender_title": "Warehousing and Distribution Services for Regional Stockpile (6-Month Contract)",
+      "bids": [
+        {
+          "vendor_name": "Meridian Warehousing Pte Ltd",
+          "pricing_format": "itemized",
+          "line_items": [
+            {
+              "item": "Warehouse Storage (6 months)",
+              "qty": 6,
+              "unit_price": 32000.0
+            },
+            {
+              "item": "Distribution/Delivery Runs",
+              "qty": 120,
+              "unit_price": 850.0
+            },
+            {
+              "item": "Inventory Management System Setup",
+              "amount": 9500.0
+            }
+          ],
+          "ground_truth_total": 303500.0,
+          "arithmetic": "6x32000.00 + 120x850.00 + 9500.00 = 303,500.00",
+          "raw_text": "Meridian Warehousing quotation:\n\n  - Warehouse Storage (6 months): 6 units @ S$32,000.00 = S$192,000.00\n  - Distribution/Delivery Runs: 120 units @ S$850.00 = S$102,000.00\n  - Inventory Management System Setup: S$9,500.00\n\nContract period: 6 months. Storage capacity: up to 4,000 pallet positions."
+        },
+        {
+          "vendor_name": "Straits Distribution Services Pte Ltd",
+          "pricing_format": "lump_sum",
+          "ground_truth_total": 318000.0,
+          "arithmetic": "stated lump sum, no components to sum",
+          "raw_text": "Straits Distribution Services offers a total contract value of S$318,000.00 covering warehousing, inventory management and distribution for the full 6-month period."
+        },
+        {
+          "vendor_name": "Regional Supply Chain Solutions Pte Ltd",
+          "pricing_format": "matrix",
+          "components": {
+            "Warehousing Base Cost": 205000.0,
+            "Distribution & Last-Mile Delivery": 88500.0,
+            "Systems & Reporting": 11200.0,
+            "Insurance & Compliance": 6800.0
+          },
+          "decoys": [
+            {
+              "type": "budget_ceiling",
+              "amount": 340000.0,
+              "text": "The agency's approved budget ceiling for this contract is noted at S$340,000.00 in the tender documents."
+            }
+          ],
+          "ground_truth_total": 311500.0,
+          "arithmetic": "205000.00 + 88500.00 + 11200.00 + 6800.00 = 311,500.00",
+          "raw_text": "Regional Supply Chain Solutions proposal:\n\n  - Warehousing Base Cost: S$205,000.00\n  - Distribution & Last-Mile Delivery: S$88,500.00\n  - Systems & Reporting: S$11,200.00\n  - Insurance & Compliance: S$6,800.00\n\nWe note the agency's approved budget ceiling for this contract is S$340,000.00 per the tender documents; our proposal is submitted below that ceiling."
+        },
+        {
+          "vendor_name": "Pacific Freight & Warehousing Pte Ltd",
+          "pricing_format": "itemized",
+          "line_items": [
+            {
+              "item": "Warehouse Storage (6 months)",
+              "qty": 6,
+              "unit_price": 29800.0
+            },
+            {
+              "item": "Distribution Runs",
+              "qty": 120,
+              "unit_price": 790.0
+            },
+            {
+              "item": "Setup & Systems",
+              "amount": 8900.0
+            }
+          ],
+          "discount": {
+            "description": "Early payment discount, 2% of subtotal",
+            "amount": 5650.0
+          },
+          "ground_truth_total": 276850.0,
+          "arithmetic": "(6x29800.00 + 120x790.00 + 8900.00) - 2%xsubtotal = 276,850.00",
+          "raw_text": "Pacific Freight & Warehousing quotation:\n\n  - Warehouse Storage (6 months): 6 units @ S$29,800.00 = S$178,800.00\n  - Distribution Runs: 120 units @ S$790.00 = S$94,800.00\n  - Setup & Systems: S$8,900.00\n\nEarly payment discount: 2% of the above subtotal, a reduction of S$5,650.00, applies if payment is made within 14 days of invoice."
+        },
+        {
+          "vendor_name": "Horizon Logistics Partners Pte Ltd",
+          "pricing_format": "matrix",
+          "components": {
+            "Warehousing Base": 218000.0,
+            "Distribution": 95400.0,
+            "Systems Setup": 10600.0,
+            "Insurance": 7200.0
+          },
+          "ground_truth_total": 331200.0,
+          "arithmetic": "218000.00 + 95400.00 + 10600.00 + 7200.00 = 331,200.00",
+          "raw_text": "Horizon Logistics Partners is pleased to offer a total of S$331,200.00, broken down as follows:\n\n  - Warehousing Base: S$218,000.00\n  - Distribution: S$95,400.00\n  - Systems Setup: S$10,600.00\n  - Insurance: S$7,200.00"
+        }
+      ]
+    },
+    {
+      "event_id": "PK-EVT-01",
+      "category": "Packaging/materials",
+      "tender_title": "Supply and Delivery of Corrugated Carton Boxes (2-Year Period Contract)",
+      "bids": [
+        {
+          "vendor_name": "BoxCraft Packaging Pte Ltd",
+          "pricing_format": "itemized",
+          "line_items": [
+            {
+              "item": "Standard Cartons",
+              "qty": 50000,
+              "unit_price": 1.45
+            },
+            {
+              "item": "Heavy-Duty Cartons",
+              "qty": 8000,
+              "unit_price": 2.8
+            },
+            {
+              "item": "Delivery & Logistics",
+              "amount": 3600.0
+            }
+          ],
+          "ground_truth_total": 98500.0,
+          "arithmetic": "50000x1.45 + 8000x2.80 + 3600.00 = 98,500.00",
+          "raw_text": "BoxCraft Packaging quotation, based on estimated annual volumes over the 2-year period:\n\n  - Standard Cartons: 50,000 units @ S$1.45 = S$72,500.00\n  - Heavy-Duty Cartons: 8,000 units @ S$2.80 = S$22,400.00\n  - Delivery & Logistics: S$3,600.00\n\nLead time: 3 weeks per order."
+        },
+        {
+          "vendor_name": "EcoPack Solutions Pte Ltd",
+          "pricing_format": "lump_sum",
+          "ground_truth_total": 104000.0,
+          "arithmetic": "stated lump sum, no components to sum",
+          "raw_text": "EcoPack Solutions offers a total 2-year contract price of S$104,000.00 for supply and delivery of all carton box requirements as per specifications."
+        },
+        {
+          "vendor_name": "Straits Packaging Supplies Pte Ltd",
+          "pricing_format": "matrix",
+          "components": {
+            "Material & Production Cost": 79600.0,
+            "Printing & Branding": 6900.0,
+            "Delivery & Warehousing": 8200.0
+          },
+          "decoys": [
+            {
+              "type": "penalty_clause",
+              "amount": 9470.0,
+              "text": "Our standard terms include a late-delivery penalty of 1% per week, capped at S$9,470.00 (10% of bid value)."
+            }
+          ],
+          "ground_truth_total": 94700.0,
+          "arithmetic": "79600.00 + 6900.00 + 8200.00 = 94,700.00",
+          "raw_text": "Straits Packaging Supplies proposal:\n\n  - Material & Production Cost: S$79,600.00\n  - Printing & Branding: S$6,900.00\n  - Delivery & Warehousing: S$8,200.00\n\nOur standard terms include a late-delivery penalty of 1% per week, capped at S$9,470.00 (10% of bid value)."
+        }
+      ]
+    },
+    {
+      "event_id": "PK-EVT-02",
+      "category": "Packaging/materials",
+      "tender_title": "Supply of Disposable Packaging Materials for Food Distribution Programme",
+      "bids": [
+        {
+          "vendor_name": "GreenWrap Industries Pte Ltd",
+          "pricing_format": "itemized",
+          "line_items": [
+            {
+              "item": "Disposable Containers",
+              "qty": 200000,
+              "unit_price": 0.22
+            },
+            {
+              "item": "Biodegradable Bags",
+              "qty": 100000,
+              "unit_price": 0.09
+            },
+            {
+              "item": "Delivery",
+              "amount": 2100.0
+            }
+          ],
+          "ground_truth_total": 55100.0,
+          "arithmetic": "200000x0.22 + 100000x0.09 + 2100.00 = 55,100.00",
+          "raw_text": "GreenWrap Industries quotation:\n\n  - Disposable Containers: 200,000 units @ S$0.22 = S$44,000.00\n  - Biodegradable Bags: 100,000 units @ S$0.09 = S$9,000.00\n  - Delivery: S$2,100.00\n\nAll materials are food-grade certified."
+        },
+        {
+          "vendor_name": "SafePack Solutions Pte Ltd",
+          "pricing_format": "lump_sum",
+          "ground_truth_total": 61500.0,
+          "arithmetic": "stated lump sum, no components to sum",
+          "raw_text": "SafePack Solutions offers a total price of S$61,500.00 inclusive of all disposable packaging materials and delivery for the programme period."
+        },
+        {
+          "vendor_name": "National Packaging Supplies Pte Ltd",
+          "pricing_format": "matrix",
+          "components": {
+            "Material Cost": 48200.0,
+            "Delivery & Distribution": 5400.0,
+            "Quality Compliance Testing": 2800.0
+          },
+          "ground_truth_total": 56400.0,
+          "arithmetic": "48200.00 + 5400.00 + 2800.00 = 56,400.00",
+          "raw_text": "National Packaging Supplies is pleased to offer a total of S$56,400.00, broken down as follows:\n\n  - Material Cost: S$48,200.00\n  - Delivery & Distribution: S$5,400.00\n  - Quality Compliance Testing: S$2,800.00"
+        },
+        {
+          "vendor_name": "Continental Wrap & Pack Pte Ltd",
+          "pricing_format": "itemized",
+          "line_items": [
+            {
+              "item": "Disposable Containers",
+              "qty": 200000,
+              "unit_price": 0.24
+            },
+            {
+              "item": "Biodegradable Bags",
+              "qty": 100000,
+              "unit_price": 0.095
+            },
+            {
+              "item": "Delivery",
+              "amount": 2400.0
+            }
+          ],
+          "discount": {
+            "description": "Volume discount, 3% of containers+bags subtotal",
+            "amount": 1725.0
+          },
+          "decoys": [
+            {
+              "type": "budget_ceiling",
+              "amount": 70000.0,
+              "text": "The agency's indicative budget ceiling communicated during the pre-bid meeting was S$70,000.00."
+            }
+          ],
+          "ground_truth_total": 58175.0,
+          "arithmetic": "(200000x0.24 + 100000x0.095 + 2400.00) - 3%x(200000x0.24+100000x0.095) = 58,175.00",
+          "raw_text": "Continental Wrap & Pack quotation:\n\n  - Disposable Containers: 200,000 units @ S$0.24 = S$48,000.00\n  - Biodegradable Bags: 100,000 units @ S$0.095 = S$9,500.00\n  - Delivery: S$2,400.00\n\nVolume discount: 3% off containers + bags subtotal, a reduction of S$1,725.00.\n\nWe understand the agency's indicative budget ceiling communicated during the pre-bid meeting was S$70,000.00."
+        }
+      ]
+    }
+  ]
+}

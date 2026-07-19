@@ -1,0 +1,296 @@
+[
+  {
+    "event_id": "IT-EVT-01",
+    "category": "IT hardware/equipment",
+    "vendor_name": "Meridian InfoTech Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": true,
+    "ground_truth_total": 156750.0,
+    "agent_guess": 156750.0,
+    "reasoning": "Summed the costs for Desktop PCs (S$117,600.00), Monitors (S$25,200.00), Printers (S$9,750.00), and Installation & Setup (S$4,200.00).",
+    "excluded_figures": [
+      "S$15,675.00 (Liquidated damages cap)"
+    ],
+    "correct": true
+  },
+  {
+    "event_id": "IT-EVT-01",
+    "category": "IT hardware/equipment",
+    "vendor_name": "Novatek Systems Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": true,
+    "ground_truth_total": 172500.0,
+    "agent_guess": 172500.0,
+    "reasoning": "Used the explicitly stated 'total contract price of S$172,500.00'.",
+    "excluded_figures": [
+      "S$20,000.00 (Accidental damage coverage cap)"
+    ],
+    "correct": true
+  },
+  {
+    "event_id": "IT-EVT-01",
+    "category": "IT hardware/equipment",
+    "vendor_name": "Pinnacle Computing Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": true,
+    "ground_truth_total": 166650.0,
+    "agent_guess": 166650.0,
+    "reasoning": "Summed the costs for Base Hardware (S$138,900.00), Logistics & Delivery (S$6,400.00), Installation & Configuration (S$8,750.00), and 3-Year Extended Warranty (S$12,600.00).",
+    "excluded_figures": [
+      "S$185,000.00 (Agency's indicative budget ceiling)"
+    ],
+    "correct": true
+  },
+  {
+    "event_id": "IT-EVT-01",
+    "category": "IT hardware/equipment",
+    "vendor_name": "Quantum Office Systems Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 155830.0,
+    "agent_guess": 155830.0,
+    "reasoning": "Calculated the hardware subtotal (PCs: S$126,000.00 + Monitors: S$23,400.00 = S$149,400.00). Applied the 5% early-bird discount (S$7,470.00) to the hardware subtotal, resulting in S$141,930.00. Added Printers (S$10,800.00) and Freight & Handling (S$3,100.00) to this discounted subtotal.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "IT-EVT-02",
+    "category": "IT hardware/equipment",
+    "vendor_name": "ServerLine Technologies Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 42050.0,
+    "agent_guess": 42050.0,
+    "reasoning": "Computed sum of line items: S$24,800.00 (switches) + S$15,800.00 (servers) + S$1,450.00 (accessories). No grand total was explicitly stated, and no discounts were applied.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "IT-EVT-02",
+    "category": "IT hardware/equipment",
+    "vendor_name": "DataCore Solutions Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": true,
+    "ground_truth_total": 46800.0,
+    "agent_guess": 46800.0,
+    "reasoning": "The bid explicitly states an all-inclusive lump-sum price.",
+    "excluded_figures": [
+      "Q-2026-52300"
+    ],
+    "correct": true
+  },
+  {
+    "event_id": "IT-EVT-02",
+    "category": "IT hardware/equipment",
+    "vendor_name": "NetSecure Systems Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": true,
+    "ground_truth_total": 44900.0,
+    "agent_guess": 44900.0,
+    "reasoning": "Computed sum of line items: S$35,600.00 (hardware) + S$5,200.00 (services) + S$4,100.00 (support plan). No grand total was explicitly stated, and no discounts were applied.",
+    "excluded_figures": [
+      "S$4,490.00"
+    ],
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-01",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Orion Freight Services Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": false,
+    "ground_truth_total": 77450.0,
+    "agent_guess": 77450.0,
+    "reasoning": "The total service price is explicitly stated as S$77,450.00.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-01",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Continental Cargo Logistics Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": false,
+    "ground_truth_total": 98000.0,
+    "agent_guess": 98000.0,
+    "reasoning": "The total service fee for the 12-month period is explicitly stated as S$98,000.00.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-01",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Harbourlink Shipping Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": true,
+    "ground_truth_total": 89900.0,
+    "agent_guess": 89900.0,
+    "reasoning": "Summed the line items: S$73,000.00 (Sea Freight) + S$8,400.00 (Documentation & Customs Clearance) + S$5,600.00 (Port Handling Charges) + S$2,900.00 (Cargo Insurance).",
+    "excluded_figures": [
+      "S$8,990.00 (This is a cap for a penalty clause, not part of the bid price)"
+    ],
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-01",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Trident Logistics Group Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": false,
+    "ground_truth_total": 81500.0,
+    "agent_guess": 81500.0,
+    "reasoning": "Summed the line items (S$64,500.00 + S$7,100.00 + S$8,900.00 + S$4,200.00 = S$84,700.00) and then applied the volume discount (S$84,700.00 - S$3,200.00).",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Meridian Warehousing Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 303500.0,
+    "agent_guess": 303500.0,
+    "reasoning": "Summed the listed line items: Warehouse Storage (S$192,000.00) + Distribution/Delivery Runs (S$102,000.00) + Inventory Management System Setup (S$9,500.00).",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Straits Distribution Services Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": false,
+    "ground_truth_total": 318000.0,
+    "agent_guess": 318000.0,
+    "reasoning": "Directly extracted the stated total contract value.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Regional Supply Chain Solutions Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": true,
+    "ground_truth_total": 311500.0,
+    "agent_guess": 311500.0,
+    "reasoning": "Summed the listed line items: Warehousing Base Cost (S$205,000.00) + Distribution & Last-Mile Delivery (S$88,500.00) + Systems & Reporting (S$11,200.00) + Insurance & Compliance (S$6,800.00).",
+    "excluded_figures": [
+      "S$340,000.00 (agency's approved budget ceiling, not the vendor's bid price)"
+    ],
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Pacific Freight & Warehousing Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 276850.0,
+    "agent_guess": 276850.0,
+    "reasoning": "Calculated the subtotal from line items (S$178,800.00 + S$94,800.00 + S$8,900.00 = S$282,500.00) and then subtracted the explicitly stated early payment discount of S$5,650.00.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Horizon Logistics Partners Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": false,
+    "ground_truth_total": 331200.0,
+    "agent_guess": 331200.0,
+    "reasoning": "Directly extracted the stated total bid price.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-01",
+    "category": "Packaging/materials",
+    "vendor_name": "BoxCraft Packaging Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 98500.0,
+    "agent_guess": 98500.0,
+    "reasoning": "Summed the individual line items: Standard Cartons (S$72,500.00) + Heavy-Duty Cartons (S$22,400.00) + Delivery & Logistics (S$3,600.00).",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-01",
+    "category": "Packaging/materials",
+    "vendor_name": "EcoPack Solutions Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": false,
+    "ground_truth_total": 104000.0,
+    "agent_guess": 104000.0,
+    "reasoning": "Directly used the stated all-in lump-sum total contract price for the 2-year period.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-01",
+    "category": "Packaging/materials",
+    "vendor_name": "Straits Packaging Supplies Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": true,
+    "ground_truth_total": 94700.0,
+    "agent_guess": 94700.0,
+    "reasoning": "Summed the individual line items: Material & Production Cost (S$79,600.00) + Printing & Branding (S$6,900.00) + Delivery & Warehousing (S$8,200.00). Excluded the late-delivery penalty cap as it is not part of the vendor's bid price.",
+    "excluded_figures": [
+      "S$9,470.00 (late-delivery penalty cap)"
+    ],
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-02",
+    "category": "Packaging/materials",
+    "vendor_name": "GreenWrap Industries Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 55100.0,
+    "agent_guess": 55100,
+    "reasoning": "The total bid price is computed by summing the line items: S$44,000.00 (Disposable Containers) + S$9,000.00 (Biodegradable Bags) + S$2,100.00 (Delivery).",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-02",
+    "category": "Packaging/materials",
+    "vendor_name": "SafePack Solutions Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": false,
+    "ground_truth_total": 61500.0,
+    "agent_guess": 61500,
+    "reasoning": "The bid explicitly states an all-in lump-sum total price of S$61,500.00.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-02",
+    "category": "Packaging/materials",
+    "vendor_name": "National Packaging Supplies Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": false,
+    "ground_truth_total": 56400.0,
+    "agent_guess": 56400,
+    "reasoning": "The bid explicitly states a total price of S$56,400.00.",
+    "excluded_figures": [],
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-02",
+    "category": "Packaging/materials",
+    "vendor_name": "Continental Wrap & Pack Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": true,
+    "ground_truth_total": 58175.0,
+    "agent_guess": 58175,
+    "reasoning": "The total bid price is computed by summing the line items and applying the discount. Materials subtotal (S$48,000.00 + S$9,500.00 = S$57,500.00) minus the volume discount (S$1,725.00) equals S$55,775.00. Adding delivery (S$2,400.00) results in a grand total of S$58,175.00.",
+    "excluded_figures": [
+      "S$70,000.00 (agency's indicative budget ceiling - this is not the vendor's bid price)"
+    ],
+    "correct": true
+  }
+]

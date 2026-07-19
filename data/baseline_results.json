@@ -1,0 +1,232 @@
+[
+  {
+    "event_id": "IT-EVT-01",
+    "category": "IT hardware/equipment",
+    "vendor_name": "Meridian InfoTech Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": true,
+    "ground_truth_total": 156750.0,
+    "baseline_guess": 117600.0,
+    "correct": false
+  },
+  {
+    "event_id": "IT-EVT-01",
+    "category": "IT hardware/equipment",
+    "vendor_name": "Novatek Systems Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": true,
+    "ground_truth_total": 172500.0,
+    "baseline_guess": 172500.0,
+    "correct": true
+  },
+  {
+    "event_id": "IT-EVT-01",
+    "category": "IT hardware/equipment",
+    "vendor_name": "Pinnacle Computing Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": true,
+    "ground_truth_total": 166650.0,
+    "baseline_guess": 185000.0,
+    "correct": false
+  },
+  {
+    "event_id": "IT-EVT-01",
+    "category": "IT hardware/equipment",
+    "vendor_name": "Quantum Office Systems Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 155830.0,
+    "baseline_guess": 126000.0,
+    "correct": false
+  },
+  {
+    "event_id": "IT-EVT-02",
+    "category": "IT hardware/equipment",
+    "vendor_name": "ServerLine Technologies Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 42050.0,
+    "baseline_guess": 24800.0,
+    "correct": false
+  },
+  {
+    "event_id": "IT-EVT-02",
+    "category": "IT hardware/equipment",
+    "vendor_name": "DataCore Solutions Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": true,
+    "ground_truth_total": 46800.0,
+    "baseline_guess": 46800.0,
+    "correct": true
+  },
+  {
+    "event_id": "IT-EVT-02",
+    "category": "IT hardware/equipment",
+    "vendor_name": "NetSecure Systems Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": true,
+    "ground_truth_total": 44900.0,
+    "baseline_guess": 35600.0,
+    "correct": false
+  },
+  {
+    "event_id": "FR-EVT-01",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Orion Freight Services Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": false,
+    "ground_truth_total": 77450.0,
+    "baseline_guess": 77450.0,
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-01",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Continental Cargo Logistics Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": false,
+    "ground_truth_total": 98000.0,
+    "baseline_guess": 98000.0,
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-01",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Harbourlink Shipping Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": true,
+    "ground_truth_total": 89900.0,
+    "baseline_guess": 73000.0,
+    "correct": false
+  },
+  {
+    "event_id": "FR-EVT-01",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Trident Logistics Group Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": false,
+    "ground_truth_total": 81500.0,
+    "baseline_guess": 64500.0,
+    "correct": false
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Meridian Warehousing Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 303500.0,
+    "baseline_guess": 192000.0,
+    "correct": false
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Straits Distribution Services Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": false,
+    "ground_truth_total": 318000.0,
+    "baseline_guess": 318000.0,
+    "correct": true
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Regional Supply Chain Solutions Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": true,
+    "ground_truth_total": 311500.0,
+    "baseline_guess": 340000.0,
+    "correct": false
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Pacific Freight & Warehousing Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 276850.0,
+    "baseline_guess": 178800.0,
+    "correct": false
+  },
+  {
+    "event_id": "FR-EVT-02",
+    "category": "Freight/logistics/transport",
+    "vendor_name": "Horizon Logistics Partners Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": false,
+    "ground_truth_total": 331200.0,
+    "baseline_guess": 331200.0,
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-01",
+    "category": "Packaging/materials",
+    "vendor_name": "BoxCraft Packaging Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 98500.0,
+    "baseline_guess": 72500.0,
+    "correct": false
+  },
+  {
+    "event_id": "PK-EVT-01",
+    "category": "Packaging/materials",
+    "vendor_name": "EcoPack Solutions Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": false,
+    "ground_truth_total": 104000.0,
+    "baseline_guess": 104000.0,
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-01",
+    "category": "Packaging/materials",
+    "vendor_name": "Straits Packaging Supplies Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": true,
+    "ground_truth_total": 94700.0,
+    "baseline_guess": 79600.0,
+    "correct": false
+  },
+  {
+    "event_id": "PK-EVT-02",
+    "category": "Packaging/materials",
+    "vendor_name": "GreenWrap Industries Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": false,
+    "ground_truth_total": 55100.0,
+    "baseline_guess": 44000.0,
+    "correct": false
+  },
+  {
+    "event_id": "PK-EVT-02",
+    "category": "Packaging/materials",
+    "vendor_name": "SafePack Solutions Pte Ltd",
+    "pricing_format": "lump_sum",
+    "has_decoy": false,
+    "ground_truth_total": 61500.0,
+    "baseline_guess": 61500.0,
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-02",
+    "category": "Packaging/materials",
+    "vendor_name": "National Packaging Supplies Pte Ltd",
+    "pricing_format": "matrix",
+    "has_decoy": false,
+    "ground_truth_total": 56400.0,
+    "baseline_guess": 56400.0,
+    "correct": true
+  },
+  {
+    "event_id": "PK-EVT-02",
+    "category": "Packaging/materials",
+    "vendor_name": "Continental Wrap & Pack Pte Ltd",
+    "pricing_format": "itemized",
+    "has_decoy": true,
+    "ground_truth_total": 58175.0,
+    "baseline_guess": 70000.0,
+    "correct": false
+  }
+]
