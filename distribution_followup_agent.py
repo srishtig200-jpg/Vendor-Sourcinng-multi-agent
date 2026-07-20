@@ -1,13 +1,10 @@
 """
-Distribution & Follow-up Agent -- stage 4 of the vendor-sourcing pipeline (demo only, not
-rigorously benchmarked -- see bid_analysis_agent.py for the one agent that is).
+Distribution & Follow-up Agent -- stage 4 of the vendor-sourcing pipeline.
 
-*** ALL DATA IN THIS MODULE IS SIMULATED. NO REAL EMAIL IS SENT, NO EXTERNAL SERVICE IS
-CALLED. *** Actually sending RFPs to vendors and tracking real inbox/reply state is out of
-scope for this prototype -- there is no real vendor email list or mail-sending
-infrastructure to wire up. What this demonstrates is the *tracking logic* the agent would
-run once real send/response events existed: who was sent the RFP, who responded, who needs
-a reminder. Every date/status below is a hand-authored mock, not a live measurement.
+The built-in vendor-master path below (build_distribution_status) is SIMULATED -- no real
+email is sent, no external service is called. There is no real vendor email list for the 29
+vendor_master.json entries, so this demonstrates the *tracking logic* only: who was sent the
+RFP, who responded, who needs a reminder. Every date/status below is a hand-authored mock.
 
 Continuity with the rest of the demo: the shortlist this reads is the actual output of
 vendor_shortlisting_agent.py for the "IT hardware/equipment" category (7 vendors). Per our
@@ -16,9 +13,98 @@ Novatek Systems, Pinnacle Computing, Quantum Office Systems -- actually submitte
 this specific tender (IT-EVT-01). The other 3 shortlisted vendors are simulated here as
 realistic non-responders (they went on to bid on a different tender, IT-EVT-02, in the
 same narrative), which is exactly the kind of case this agent exists to chase up.
+
+For vendors added manually with a real email address (app.py's "Add a vendor manually"),
+send_rfp_email() / fetch_rfp_reply() below send and receive REAL email via the account
+configured in GMAIL_ADDRESS / GMAIL_APP_PASSWORD -- not simulated.
 """
+import email
+import imaplib
 import json
+import smtplib
 import sys
+import uuid
+from datetime import datetime, timezone
+from email.mime.text import MIMEText
+
+from config import get_secret
+
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = 465
+IMAP_HOST = "imap.gmail.com"
+
+
+def _make_tracking_token() -> str:
+    return f"RFP-{uuid.uuid4().hex[:8].upper()}"
+
+
+def send_rfp_email(to_email: str, vendor_name: str, tender_title: str, body_text: str) -> dict:
+    """Sends a REAL email via Gmail SMTP. Returns a dict with the tracking token used to
+    later find the reply -- the subject carries this token so fetch_rfp_reply() can match it
+    even across reply threads."""
+    token = _make_tracking_token()
+    subject = f"RFP: {tender_title} [{token}]"
+
+    gmail_address = get_secret("GMAIL_ADDRESS")
+    gmail_password = get_secret("GMAIL_APP_PASSWORD")
+
+    msg = MIMEText(body_text)
+    msg["Subject"] = subject
+    msg["From"] = gmail_address
+    msg["To"] = to_email
+
+    with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT) as server:
+        server.login(gmail_address, gmail_password)
+        server.sendmail(gmail_address, [to_email], msg.as_string())
+
+    return {
+        "vendor_name": vendor_name,
+        "to_email": to_email,
+        "tender_title": tender_title,
+        "tracking_token": token,
+        "subject": subject,
+        "body": body_text,
+        "sent_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+
+
+def _extract_plain_text(msg: "email.message.Message") -> str:
+    if msg.is_multipart():
+        for part in msg.walk():
+            if part.get_content_type() == "text/plain" and not part.get_filename():
+                charset = part.get_content_charset() or "utf-8"
+                return part.get_payload(decode=True).decode(charset, errors="replace")
+        return ""
+    charset = msg.get_content_charset() or "utf-8"
+    return msg.get_payload(decode=True).decode(charset, errors="replace")
+
+
+def fetch_rfp_reply(tracking_token: str) -> dict | None:
+    """Searches the REAL inbox (via IMAP) for a reply whose subject carries tracking_token.
+    Returns the most recent match's plain-text body, or None if no reply has arrived yet."""
+    gmail_address = get_secret("GMAIL_ADDRESS")
+    gmail_password = get_secret("GMAIL_APP_PASSWORD")
+
+    with imaplib.IMAP4_SSL(IMAP_HOST) as imap:
+        imap.login(gmail_address, gmail_password)
+        imap.select("INBOX")
+        status, data = imap.search(None, "SUBJECT", f'"{tracking_token}"')
+        if status != "OK" or not data or not data[0]:
+            return None
+        msg_ids = data[0].split()
+        latest_id = msg_ids[-1]
+        status, msg_data = imap.fetch(latest_id, "(RFC822)")
+        if status != "OK" or not msg_data or not msg_data[0]:
+            return None
+        raw_email = msg_data[0][1]
+
+    msg = email.message_from_bytes(raw_email)
+    return {
+        "from": msg.get("From", ""),
+        "subject": msg.get("Subject", ""),
+        "date": msg.get("Date", ""),
+        "raw_text": _extract_plain_text(msg).strip(),
+    }
 
 RFP_SENT_DATE = "2026-06-01"
 
