@@ -20,12 +20,16 @@ configured in GMAIL_ADDRESS / GMAIL_APP_PASSWORD -- not simulated.
 """
 import email
 import imaplib
+import io
 import json
 import smtplib
 import sys
 import uuid
 from datetime import datetime, timezone
 from email.mime.text import MIMEText
+
+import docx
+from pypdf import PdfReader
 
 from config import get_secret
 
@@ -68,7 +72,7 @@ def send_rfp_email(to_email: str, vendor_name: str, tender_title: str, body_text
     }
 
 
-def _extract_plain_text(msg: "email.message.Message") -> str:
+def _extract_inline_body(msg: "email.message.Message") -> str:
     if msg.is_multipart():
         for part in msg.walk():
             if part.get_content_type() == "text/plain" and not part.get_filename():
@@ -77,6 +81,57 @@ def _extract_plain_text(msg: "email.message.Message") -> str:
         return ""
     charset = msg.get_content_charset() or "utf-8"
     return msg.get_payload(decode=True).decode(charset, errors="replace")
+
+
+def _extract_docx_bytes(data: bytes) -> str:
+    document = docx.Document(io.BytesIO(data))
+    return "\n".join(p.text for p in document.paragraphs if p.text.strip())
+
+
+def _extract_pdf_bytes(data: bytes) -> str:
+    reader = PdfReader(io.BytesIO(data))
+    return "\n".join(page.extract_text() or "" for page in reader.pages)
+
+
+def _extract_attachments(msg: "email.message.Message") -> list[dict]:
+    """Returns [{"filename": ..., "text": ...}] for each .txt/.docx/.pdf attachment,
+    skipping anything else (images, unsupported formats) rather than failing the whole fetch."""
+    attachments = []
+    if not msg.is_multipart():
+        return attachments
+    for part in msg.walk():
+        filename = part.get_filename()
+        if not filename:
+            continue
+        data = part.get_payload(decode=True)
+        if not data:
+            continue
+        ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+        try:
+            if ext == "txt":
+                text = data.decode(part.get_content_charset() or "utf-8", errors="replace")
+            elif ext == "docx":
+                text = _extract_docx_bytes(data)
+            elif ext == "pdf":
+                text = _extract_pdf_bytes(data)
+            else:
+                continue
+            attachments.append({"filename": filename, "text": text.strip()})
+        except Exception as exc:
+            attachments.append({"filename": filename, "text": f"[Could not read attachment: {exc}]"})
+    return attachments
+
+
+def _extract_bid_text(msg: "email.message.Message") -> str:
+    """Combines the inline email body with any .txt/.docx/.pdf attachment text, so a bid
+    can arrive either typed in the email or as an attached document."""
+    sections = []
+    body = _extract_inline_body(msg).strip()
+    if body:
+        sections.append(f"--- Email body ---\n{body}")
+    for att in _extract_attachments(msg):
+        sections.append(f"--- Attachment: {att['filename']} ---\n{att['text']}")
+    return "\n\n".join(sections)
 
 
 def fetch_rfp_reply(tracking_token: str) -> dict | None:
@@ -103,7 +158,7 @@ def fetch_rfp_reply(tracking_token: str) -> dict | None:
         "from": msg.get("From", ""),
         "subject": msg.get("Subject", ""),
         "date": msg.get("Date", ""),
-        "raw_text": _extract_plain_text(msg).strip(),
+        "raw_text": _extract_bid_text(msg).strip(),
     }
 
 RFP_SENT_DATE = "2026-06-01"
