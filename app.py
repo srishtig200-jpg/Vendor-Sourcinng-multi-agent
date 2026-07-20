@@ -380,8 +380,12 @@ elif view == "shortlist":
                 mv_risk = st.number_input("Risk score (0-10)", min_value=0, max_value=10,
                                           value=3, step=1, key="mv_risk")
             if st.button("Add vendor", key="add_manual_vendor"):
+                existing_names = {v["vendor_name"] for v in st.session_state.manual_vendors}
                 if not mv_name.strip() or not mv_email.strip():
                     st.error("Vendor name and email are both required.")
+                elif mv_name.strip() in existing_names:
+                    st.error(f"A manually added vendor named '{mv_name.strip()}' already exists -- "
+                             "use a distinct name (vendor names are used to track emails/bids).")
                 else:
                     st.session_state.manual_vendors.append({
                         "vendor_name": mv_name.strip(),
@@ -397,17 +401,29 @@ elif view == "shortlist":
         if st.session_state.manual_vendors:
             card_start("Manually added vendors")
             for v in st.session_state.manual_vendors:
-                st.markdown(
-                    f'<div style="display:flex;justify-content:space-between;align-items:center;'
-                    f'padding:6px 0;border-bottom:1px solid #E5E7EB;">'
-                    f'<span class="field-value">{v["vendor_name"]} '
-                    f'<span class="field-label">({v["email"]})</span></span>'
-                    f'<span style="display:flex;gap:16px;align-items:center;">'
-                    f'<span class="field-label mono-num">rating {v["rating"]}</span>'
-                    f'<span class="field-label mono-num">risk {v["risk_score"]}</span>'
-                    f'{pill("Manual", "responded")}</span></div>',
-                    unsafe_allow_html=True,
-                )
+                row_left, row_right = st.columns([5, 1])
+                with row_left:
+                    st.markdown(
+                        f'<div style="display:flex;justify-content:space-between;align-items:center;'
+                        f'padding:6px 0;border-bottom:1px solid #E5E7EB;">'
+                        f'<span class="field-value">{v["vendor_name"]} '
+                        f'<span class="field-label">({v["email"]})</span></span>'
+                        f'<span style="display:flex;gap:16px;align-items:center;">'
+                        f'<span class="field-label mono-num">rating {v["rating"]}</span>'
+                        f'<span class="field-label mono-num">risk {v["risk_score"]}</span>'
+                        f'{pill("Manual", "responded")}</span></div>',
+                        unsafe_allow_html=True,
+                    )
+                with row_right:
+                    if st.button("Delete", key=f"delete_mv_{v['vendor_name']}"):
+                        st.session_state.manual_vendors = [
+                            mv for mv in st.session_state.manual_vendors
+                            if mv["vendor_name"] != v["vendor_name"]
+                        ]
+                        st.session_state.rfp_sends.pop(v["vendor_name"], None)
+                        st.session_state.rfp_replies.pop(v["vendor_name"], None)
+                        st.session_state.real_bid_analysis.pop(v["vendor_name"], None)
+                        st.rerun()
             card_end()
 
 elif view == "outreach_bids":
