@@ -14,6 +14,7 @@ from vendor_shortlisting_agent import shortlist_vendors, _rejection_reason
 from distribution_followup_agent import build_distribution_status, send_rfp_email, fetch_rfp_reply
 from bid_analysis_agent import analyze_event, is_match
 from recommendation_agent import recommend
+from rfp_document_builder import build_rfp_document_bytes, rfp_filename
 from config import get_secret_optional
 
 DEMO_PASSCODE = get_secret_optional("DEMO_PASSCODE")
@@ -479,15 +480,26 @@ elif view == "outreach_bids":
 
                 send_record = st.session_state.rfp_sends.get(vname)
                 if not send_record:
+                    attachment_bytes = None
+                    attachment_filename = None
                     if st.session_state.rfp:
-                        rfp = st.session_state.rfp
+                        category = st.session_state.requirement["category"]
+                        attachment_bytes = build_rfp_document_bytes(
+                            category, st.session_state.requirement, st.session_state.rfp,
+                        )
+                        attachment_filename = rfp_filename(category)
                         default_body = (
                             f"Dear {vname},\n\nWe would like to invite you to respond to the "
-                            f"following RFP.\n\nScope:\n{rfp['scope']}\n\nKey questions:\n"
-                            + "\n".join(f"- {q}" for q in rfp["key_questions"])
-                            + "\n\nEvaluation criteria:\n"
-                            + "\n".join(f"- {c}" for c in rfp["evaluation_criteria"])
-                            + "\n\nPlease reply to this email with your bid.\n\nRegards"
+                            f"attached RFP document ({attachment_filename}), covering scope, key "
+                            f"questions, evaluation criteria, and compliance requirements.\n\n"
+                            f"Please reply to this email with your proposal by the due date "
+                            f"stated in the attached document.\n\nRegards"
+                        )
+                        st.download_button(
+                            "Download RFP (.docx) — preview before sending",
+                            data=attachment_bytes,
+                            file_name=attachment_filename,
+                            key=f"download_rfp_{vname}",
                         )
                     else:
                         default_body = (
@@ -502,15 +514,24 @@ elif view == "outreach_bids":
                                 disabled=not confirm):
                         with st.spinner(f"Sending real email to {v['email']}..."):
                             try:
-                                result = send_rfp_email(v["email"], vname, default_tender_title, body_text)
+                                result = send_rfp_email(
+                                    v["email"], vname, default_tender_title, body_text,
+                                    attachment_bytes=attachment_bytes,
+                                    attachment_filename=attachment_filename,
+                                )
                                 st.session_state.rfp_sends[vname] = result
                                 st.rerun()
                             except Exception as exc:
                                 st.error(f"Send failed: {exc}")
                 else:
+                    attachment_note = (
+                        f' &mdash; attached: {send_record["attachment_filename"]}'
+                        if send_record.get("attachment_filename") else ""
+                    )
                     st.markdown(f'<div class="field-label">Sent</div>'
                                 f'<div class="field-value">{send_record["sent_at"]} &mdash; '
-                                f'subject: {send_record["subject"]}</div>', unsafe_allow_html=True)
+                                f'subject: {send_record["subject"]}{attachment_note}</div>',
+                                unsafe_allow_html=True)
 
                     reply = st.session_state.rfp_replies.get(vname)
                     if not reply:

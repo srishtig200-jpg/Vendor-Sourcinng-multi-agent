@@ -26,6 +26,8 @@ import smtplib
 import sys
 import uuid
 from datetime import datetime, timezone
+from email.mime.application import MIMEApplication
+from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 import docx
@@ -42,17 +44,39 @@ def _make_tracking_token() -> str:
     return f"RFP-{uuid.uuid4().hex[:8].upper()}"
 
 
-def send_rfp_email(to_email: str, vendor_name: str, tender_title: str, body_text: str) -> dict:
+def send_rfp_email(
+    to_email: str,
+    vendor_name: str,
+    tender_title: str,
+    body_text: str,
+    attachment_bytes: bytes | None = None,
+    attachment_filename: str | None = None,
+) -> dict:
     """Sends a REAL email via Gmail SMTP. Returns a dict with the tracking token used to
     later find the reply -- the subject carries this token so fetch_rfp_reply() can match it
-    even across reply threads."""
+    even across reply threads.
+
+    If attachment_bytes is given (the generated RFP .docx from rfp_document_builder.py), it is
+    attached as a real file attachment, alongside the plain-text covering message in body_text."""
     token = _make_tracking_token()
     subject = f"RFP: {tender_title} [{token}]"
 
     gmail_address = get_secret("GMAIL_ADDRESS")
     gmail_password = get_secret("GMAIL_APP_PASSWORD")
 
-    msg = MIMEText(body_text)
+    if attachment_bytes is not None:
+        msg = MIMEMultipart()
+        msg.attach(MIMEText(body_text))
+        part = MIMEApplication(
+            attachment_bytes,
+            _subtype="vnd.openxmlformats-officedocument.wordprocessingml.document",
+        )
+        part.add_header(
+            "Content-Disposition", "attachment", filename=attachment_filename or "RFP.docx",
+        )
+        msg.attach(part)
+    else:
+        msg = MIMEText(body_text)
     msg["Subject"] = subject
     msg["From"] = gmail_address
     msg["To"] = to_email
@@ -68,6 +92,7 @@ def send_rfp_email(to_email: str, vendor_name: str, tender_title: str, body_text
         "tracking_token": token,
         "subject": subject,
         "body": body_text,
+        "attachment_filename": attachment_filename,
         "sent_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
