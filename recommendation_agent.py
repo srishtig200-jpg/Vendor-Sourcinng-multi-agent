@@ -15,6 +15,7 @@ from google import genai
 from google.genai import types
 
 from config import get_secret
+from market_benchmark import check_against_market
 
 MODEL_NAME = "gemini-2.5-flash"
 
@@ -77,15 +78,22 @@ def _validate(result: dict, n_bids: int) -> None:
 
 def recommend(event_id: str, tender_title: str, bid_analysis_results: list,
               vendor_master: list, evaluation_criteria: list,
-              n_responded: int, n_shortlisted: int) -> dict:
+              n_responded: int, n_shortlisted: int, category: str = None) -> dict:
     vendor_lookup = {v["vendor_name"]: v for v in vendor_master}
 
-    bids_block = "\n".join(
-        f"- {r['vendor_name']}: bid price S${r['agent_guess']:,.2f} "
-        f"(rating {vendor_lookup[r['vendor_name']]['rating']}/5, "
-        f"risk score {vendor_lookup[r['vendor_name']]['risk_score']}/10)"
-        for r in bid_analysis_results
-    )
+    def _bid_line(r):
+        line = (
+            f"- {r['vendor_name']}: bid price S${r['agent_guess']:,.2f} "
+            f"(rating {vendor_lookup[r['vendor_name']]['rating']}/5, "
+            f"risk score {vendor_lookup[r['vendor_name']]['risk_score']}/10)"
+        )
+        market = check_against_market(category, r.get("agent_guess"))
+        if market:
+            caveat = " -- thin comparison sample" if market["low_confidence"] else ""
+            line += f"; market check: {market['label']}{caveat}"
+        return line
+
+    bids_block = "\n".join(_bid_line(r) for r in bid_analysis_results)
 
     prompt = PROMPT_TEMPLATE.format(
         tender_title=tender_title,
@@ -119,7 +127,8 @@ if __name__ == "__main__":
 
     with open("data/ground_truth_bids.json", encoding="utf-8") as f:
         gt = json.load(f)
-    tender_title = next(e["tender_title"] for e in gt["events"] if e["event_id"] == EVENT_ID)
+    gt_event = next(e for e in gt["events"] if e["event_id"] == EVENT_ID)
+    tender_title = gt_event["tender_title"]
 
     with open("data/vendor_master.json", encoding="utf-8") as f:
         vendor_master = json.load(f)
@@ -143,6 +152,7 @@ if __name__ == "__main__":
         evaluation_criteria=rfp["evaluation_criteria"],
         n_responded=len(event_bids),
         n_shortlisted=len(shortlist),
+        category=gt_event["category"],
     )
 
     print("Ranked shortlist:")

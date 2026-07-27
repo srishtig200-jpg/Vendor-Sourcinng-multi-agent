@@ -16,6 +16,7 @@ from bid_analysis_agent import analyze_event, is_match
 from recommendation_agent import recommend
 from rfp_document_builder import build_rfp_document_bytes, rfp_filename
 from config import get_secret_optional
+from market_benchmark import check_against_market
 
 DEMO_PASSCODE = get_secret_optional("DEMO_PASSCODE")
 
@@ -595,12 +596,22 @@ elif view == "outreach_bids":
             card_start(f"{event_id} &mdash; {n_correct}/{len(rows)} correct")
             for r in rows:
                 mark = "✅" if r["correct"] else "❌"
+                market = check_against_market(EVENTS_BY_ID[event_id]["category"], r["agent_guess"])
+                market_html = ""
+                if market:
+                    caveat = " (thin comparison sample)" if market["low_confidence"] else ""
+                    icon = "⚠️ " if market["position"] != "within_typical" else ""
+                    market_html = (
+                        f'<div class="field-label" style="margin-top:3px;">'
+                        f'{icon}{market["label"]}{caveat}</div>'
+                    )
                 st.markdown(
                     f'<div style="padding:8px 0;border-bottom:1px solid #E5E7EB;">'
                     f'<div style="display:flex;justify-content:space-between;">'
                     f'<span class="field-value">{r["vendor_name"]}</span>'
                     f'<span class="field-value mono-num">{mark} S${r["agent_guess"]:,.2f}</span></div>'
-                    f'<div class="field-label" style="margin-top:3px;">{r["reasoning"]}</div></div>',
+                    f'<div class="field-label" style="margin-top:3px;">{r["reasoning"]}</div>'
+                    f'{market_html}</div>',
                     unsafe_allow_html=True,
                 )
             card_end()
@@ -638,6 +649,16 @@ elif view == "outreach_bids":
                             f'S${result.get("extracted_total", 0):,.2f}</div>'
                             f'<div class="field-label" style="margin-top:6px;">{result.get("reasoning", "")}</div>',
                             unsafe_allow_html=True)
+                real_category = st.session_state.requirement["category"] if st.session_state.requirement else None
+                market = check_against_market(real_category, result.get("extracted_total"))
+                if market:
+                    caveat = " (thin comparison sample)" if market["low_confidence"] else ""
+                    icon = "⚠️ " if market["position"] != "within_typical" else ""
+                    st.markdown(
+                        f'<div class="field-label" style="margin-top:6px;">'
+                        f'Market check (Singapore GeBIZ, {market["source"]}): {icon}{market["label"]}{caveat}</div>',
+                        unsafe_allow_html=True,
+                    )
                 if result.get("excluded_figures"):
                     st.markdown('<div class="field-label" style="margin-top:8px;">Excluded figures:</div>',
                                 unsafe_allow_html=True)
@@ -675,6 +696,7 @@ elif view == "recommendation":
                         evaluation_criteria=st.session_state.rfp["evaluation_criteria"],
                         n_responded=len(rows),
                         n_shortlisted=len(st.session_state.shortlist) if st.session_state.shortlist else len(rows),
+                        category=EVENTS_BY_ID[event_id]["category"],
                     )
                 st.session_state.recommendation[event_id] = result
                 st.rerun()
@@ -731,6 +753,7 @@ elif view == "recommendation":
                             evaluation_criteria=st.session_state.rfp["evaluation_criteria"],
                             n_responded=len(bid_analysis_results),
                             n_shortlisted=len(st.session_state.manual_vendors),
+                            category=st.session_state.requirement["category"] if st.session_state.requirement else None,
                         )
                     st.session_state.real_recommendation = result
                     st.rerun()
@@ -802,12 +825,24 @@ elif view == "benchmark":
     baseline_by_key = {(r["event_id"], r["vendor_name"]): r for r in baseline_results}
     for r in agent_results:
         b = baseline_by_key.get((r["event_id"], r["vendor_name"]))
+        market = check_against_market(r.get("category"), r.get("agent_guess"))
+        if market:
+            market_str = ("~in range" if market["position"] == "within_typical" else
+                          ("low" if market["position"] == "below_typical" else "high"))
+            if market["low_confidence"]:
+                market_str += " (thin)"
+        else:
+            market_str = "--"
         table_rows.append({
             "Event": r["event_id"], "Vendor": r["vendor_name"], "Format": r["pricing_format"],
             "Decoy": "yes" if r["has_decoy"] else "no",
             "Ground Truth": f"S${r['ground_truth_total']:,.2f}",
             "Agent": "✅" if r["correct"] else "❌",
             "Baseline": "✅" if b and b["correct"] else "❌",
+            "vs GeBIZ market": market_str,
         })
     st.dataframe(table_rows, use_container_width=True, hide_index=True)
+    st.caption("\"vs GeBIZ market\" compares the agent's extracted total against real Singapore "
+               "GeBIZ awarded-amount ranges for the category (advisory context, not part of the "
+               "correctness score above).")
     card_end()

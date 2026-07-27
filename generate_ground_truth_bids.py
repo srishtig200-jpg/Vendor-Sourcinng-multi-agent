@@ -14,13 +14,9 @@ bid price apart from other dollar amounts in the same document.
 import json
 import sys
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+from market_benchmark import CATEGORY_BANDS
 
-CATEGORY_BANDS = {
-    "IT hardware/equipment": {"p25": 8360, "p75": 352940, "source": "235 GeBIZ tenders"},
-    "Freight/logistics/transport": {"p25": 11528, "p75": 570305, "source": "87 GeBIZ tenders"},
-    "Packaging/materials": {"p25": 43812, "p75": 142099, "source": "8 GeBIZ tenders (thin sample)"},
-}
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
 def itemized_total(line_items, discount_pct=0.0, discount_base_items=None):

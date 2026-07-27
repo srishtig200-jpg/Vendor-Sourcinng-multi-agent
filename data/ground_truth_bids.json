@@ -13,7 +13,8 @@
     "Packaging/materials": {
       "p25": 43812,
       "p75": 142099,
-      "source": "8 GeBIZ tenders (thin sample)"
+      "source": "8 GeBIZ tenders (thin sample)",
+      "low_confidence": true
     }
   },
   "events": [
