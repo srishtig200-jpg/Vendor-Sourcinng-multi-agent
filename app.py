@@ -94,6 +94,8 @@ if "requirement" not in st.session_state:
     st.session_state.requirement = None
 if "rfp" not in st.session_state:
     st.session_state.rfp = None
+if "rfp_ai_draft" not in st.session_state:
+    st.session_state.rfp_ai_draft = None
 if "shortlist" not in st.session_state:
     st.session_state.shortlist = None
 if "manual_vendors" not in st.session_state:
@@ -309,26 +311,45 @@ elif view == "rfp":
         if live_calls_unlocked():
             if st.button("Run RFP Drafting Agent", type="primary"):
                 with st.spinner("Calling Gemini..."):
-                    st.session_state.rfp = draft_rfp(st.session_state.requirement)
+                    result = draft_rfp(st.session_state.requirement)
+                st.session_state.rfp = json.loads(json.dumps(result))
+                st.session_state.rfp_ai_draft = json.loads(json.dumps(result))
                 st.rerun()
 
     if st.session_state.rfp:
         rfp = st.session_state.rfp
-        card_start("Scope")
-        st.markdown(f'<div class="field-value">{rfp["scope"]}</div>', unsafe_allow_html=True)
-        card_end()
-        card_start("Key Questions for Vendors")
-        for q in rfp["key_questions"]:
-            st.markdown(f"- {q}")
-        card_end()
-        card_start("Evaluation Criteria")
-        for c in rfp["evaluation_criteria"]:
-            st.markdown(f"- {c}")
-        card_end()
-        card_start("Compliance Clauses")
-        for c in rfp["compliance_clauses"]:
-            st.markdown(f"- {c}")
-        card_end()
+        is_edited = rfp != st.session_state.rfp_ai_draft
+
+        st.write("")
+        if is_edited:
+            st.caption("This RFP has been edited and no longer matches the original AI draft.")
+            if st.button("Reset to AI draft"):
+                st.session_state.rfp = json.loads(json.dumps(st.session_state.rfp_ai_draft))
+                st.rerun()
+
+        with st.form("edit_rfp_form"):
+            st.markdown('<div class="field-label">Edit RFP content</div>', unsafe_allow_html=True)
+            scope = st.text_area("Scope", value=rfp["scope"], height=120)
+            key_questions = st.text_area(
+                "Key Questions for Vendors (one per line)",
+                value="\n".join(rfp["key_questions"]), height=160,
+            )
+            evaluation_criteria = st.text_area(
+                "Evaluation Criteria (one per line)",
+                value="\n".join(rfp["evaluation_criteria"]), height=120,
+            )
+            compliance_clauses = st.text_area(
+                "Compliance Clauses (one per line)",
+                value="\n".join(rfp["compliance_clauses"]), height=120,
+            )
+            if st.form_submit_button("Save changes", type="primary"):
+                st.session_state.rfp = {
+                    "scope": scope.strip(),
+                    "key_questions": [q.strip() for q in key_questions.split("\n") if q.strip()],
+                    "evaluation_criteria": [c.strip() for c in evaluation_criteria.split("\n") if c.strip()],
+                    "compliance_clauses": [c.strip() for c in compliance_clauses.split("\n") if c.strip()],
+                }
+                st.rerun()
 
 elif view == "shortlist":
     eyebrow("Vendors")
